@@ -3,7 +3,10 @@ package com.wallet.payzen.entity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -14,6 +17,8 @@ import java.util.UUID;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@ToString(exclude = {"user", "transactions"})
+@EqualsAndHashCode(exclude = {"user", "transactions"})
 public class Wallet {
 
     @Id
@@ -22,6 +27,8 @@ public class Wallet {
 
     private String currency;
     private BigDecimal balance;
+
+    @CreationTimestamp
     private LocalDateTime createdAt;
 
     @OneToOne

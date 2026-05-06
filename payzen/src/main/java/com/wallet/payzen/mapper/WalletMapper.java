@@ -16,7 +16,6 @@ public class WalletMapper {
         Wallet wallet = new Wallet();
         wallet.setCurrency(request.currency());
         wallet.setBalance(BigDecimal.ZERO);
-        wallet.setCreatedAt(LocalDateTime.now());
         wallet.setUser(user);
         return wallet;
     }
