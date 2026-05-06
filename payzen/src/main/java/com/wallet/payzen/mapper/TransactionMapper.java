@@ -18,7 +18,6 @@ public class TransactionMapper {
         transaction.setDescription(request.description());
         transaction.setAmount(request.amount());
         transaction.setStatus(TransactionStatus.PENDING);
-        transaction.setCreatedAt(LocalDateTime.now());
         transaction.setWallet(wallet);
         return transaction;
     }
