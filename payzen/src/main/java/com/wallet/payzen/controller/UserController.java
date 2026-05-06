@@ -1,6 +1,7 @@
 package com.wallet.payzen.controller;
 
 import com.wallet.payzen.dto.request.CreateUserRequest;
+import com.wallet.payzen.dto.request.PatchUserRequest;
 import com.wallet.payzen.dto.response.UserResponse;
 import com.wallet.payzen.services.UserService;
 import org.springframework.http.HttpStatus;
@@ -21,6 +22,8 @@ public class UserController {
         this.userService = userService;
     }
 
+
+
     @PostMapping
     public ResponseEntity<UserResponse> createUser(@Valid @RequestBody CreateUserRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(userService.createUser(request));
@@ -34,5 +37,15 @@ public class UserController {
     @GetMapping
     public ResponseEntity<List<UserResponse>> getAllUsers() {
         return ResponseEntity.ok(userService.getAllUsers());
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<UserResponse> updateUser(@PathVariable UUID id, @Valid @RequestBody CreateUserRequest request) {
+        return ResponseEntity.ok(userService.updateUser(id, request));
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<UserResponse> patchUser(@PathVariable UUID id, @Valid @RequestBody PatchUserRequest request) {
+        return ResponseEntity.ok(userService.patchUser(id, request));
     }
 }
